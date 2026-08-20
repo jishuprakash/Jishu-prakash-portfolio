@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme (default) */
+  --c-void: 255 255 255;
+  --c-void-soft: 247 247 251;
+  --c-void-surface: 255 255 255;
+  --c-void-border: 231 231 242;
+  --c-ink: 20 20 43;
+  --c-ink-muted: 92 92 116;
+  --c-ink-faint: 151 151 179;
+}
+
+.dark {
+  /* Dark theme overrides — same token names, different values, so every
+     component using bg-void / text-ink / border-void-border etc. adapts
+     automatically with no per-component changes needed. */
+  --c-void: 10 10 18;
+  --c-void-soft: 17 17 32;
+  --c-void-surface: 21 21 42;
+  --c-void-border: 44 44 85;
+  --c-ink: 237 238 247;
+  --c-ink-muted: 151 151 179;
+  --c-ink-faint: 92 92 116;
+}
+
+/* Smooth 300–500ms theme transition, no flashing */
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+.glass-panel,
+.chip,
+.btn-primary,
+.btn-ghost {
+  transition: background-color 400ms ease, border-color 400ms ease, color 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-void text-ink font-body antialiased;
+  background-image: radial-gradient(circle at 15% 0%, rgba(108, 99, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(0, 180, 216, 0.06), transparent 40%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(108, 99, 255, 0.22);
+  color: #14142b;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f7fb;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6c63ff, #00b4d8);
+  border-radius: 999px;
+  border: 2px solid #f7f7fb;
+}
+
+/* Visible keyboard focus ring for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #6c63ff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+}
+
+.eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.25em] text-violet-glow/80;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-violet-glow via-[#8f7bff] to-cyan-glow bg-clip-text text-transparent;
+}
+
+.glass-panel {
+  @apply rounded-2xl border border-void-border bg-void-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-18px_rgba(20,20,43,0.22)];
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-glow to-cyan-glow px-6 py-3 font-display text-sm font-semibold text-white shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(108,99,255,0.55)] active:translate-y-0 active:scale-[0.98];
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-full border border-void-border bg-void-surface px-6 py-3 font-display text-sm font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-glow/60 hover:bg-violet-glow/[0.04] hover:shadow-card active:translate-y-0;
+}
+
+.chip {
+  @apply rounded-full border border-void-border bg-violet-glow/[0.04] px-3.5 py-1.5 font-mono text-xs text-ink-muted transition-colors duration-300 hover:border-violet-glow/50 hover:text-ink;
+}
+
+/* Dark-zone variants: used by sections that sit inside the black
+   "showcase" band (Work Experience, Projects, Education, Certifications) */
+.glass-panel-dark {
+  @apply rounded-2xl border border-white/10 bg-dark-surface shadow-[0_16px_50px_-20px_rgba(0,0,0,0.7)] transition-all duration-300 hover:-translate-y-1;
+}
+
+.chip-dark {
+  @apply rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-white/70 transition-colors duration-300 hover:border-violet-glow/60 hover:text-white;
+}
